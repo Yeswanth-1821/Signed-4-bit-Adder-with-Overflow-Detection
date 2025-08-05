@@ -1,0 +1,8 @@
+module signed_adder(
+    input signed [3:0] a, b,
+    output signed [4:0] sum,
+    output overflow
+);
+    assign sum = a + b;
+    assign overflow = (~a[3] & ~b[3] & sum[3]) | (a[3] & b[3] & ~sum[3]);
+endmodule
