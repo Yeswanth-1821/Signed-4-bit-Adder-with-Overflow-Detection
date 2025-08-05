@@ -1,0 +1,16 @@
+module tb_signed_adder;
+    reg signed [3:0] a, b;
+    wire signed [4:0] sum;
+    wire overflow;
+
+    signed_adder dut(a, b, sum, overflow);
+
+    initial begin
+        $dumpfile("signed_adder.vcd");
+        $dumpvars(0, tb_signed_adder);
+        a = 4; b = 3; #10;
+        a = -4; b = -5; #10;
+        a = 7; b = 2; #10; // Should cause overflow
+        $finish;
+    end
+endmodule
